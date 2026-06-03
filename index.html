@@ -1,0 +1,512 @@
+<html>
+<head>
+    <title>МирВолшебства</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fde8ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #d6d6d6;
+            padding: 15px 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #000;
+            font-size: 18px;
+        }
+
+        .nav a:hover {
+            color: #ff69b4;
+        }
+
+        .contacts {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .main-content {
+            margin-top: 90px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #ff69b4;
+            margin-bottom: 40px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .services {
+            background-color: #ff69b4;
+        }
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            width: 270px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+        .service-icon { font-size: 55px; margin-bottom: 20px; }
+        .service-name { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .service-desc { font-size: 14px; color: #666; margin-bottom: 20px; }
+        .service-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .service-btn:hover { opacity: 0.85; }
+
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        .slider-track { display: flex; transition: 0.5s; }
+        .slide { min-width: 100%; }
+        .slide img { width: 100%; display: block; }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ff69b4;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        .slider-prev { left: 10px; }
+        .slider-next { right: 10px; }
+        .slider-dots { text-align: center; margin-top: 20px; }
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        .dot.active { background: #ff69b4; }
+
+        .catalog-btn { text-align: center; margin-top: 40px; }
+        .btn {
+            display: inline-block;
+            background-color: #a4e7e8;
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid #000;
+        }
+
+        .footer {
+            background-color: #7305a6;
+            color: white;
+            text-align: center;
+            padding: 50px 0 30px;
+            position: relative;
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+            text-align: left;
+        }
+        .footer-col h4 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .footer-col p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .footer-col a {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .footer-col a:hover {
+            color: #ff69b4;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-logo img {
+            height: 40px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+        }
+        .social-links img {
+            width: 30px;
+            height: 30px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 14px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .scroll-top:hover {
+            transform: scale(1.1);
+        }
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        .modal-title { font-size: 26px; font-weight: 700; margin-bottom: 20px; }
+        .modal-text { font-size: 16px; line-height: 1.6; color: #555; margin-bottom: 25px; }
+        .modal-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .container { padding: 0 30px; }
+            h2 { font-size: 32px; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 20px; }
+            h2 { font-size: 24px; }
+            .nav a { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header" id="header">
+    <div class="container">
+        <div class="logo">
+            <img src="c:\Users\НК\Downloads\2026-05-30_14-35-42.png" alt="Логотип">
+            <span>МирВолшебства</span>
+        </div>
+        <ul class="nav">
+            <li><a href="#header">Главная</a></li>
+            <li><a href="#uslugi">Услуги</a></li>
+            <li><a href="#slider">Акции</a></li>
+            <li><a href="#footer">Контакты</a></li>
+        </ul>
+        <div class="contacts">
+            8-996-327-76-78<br>
+            10:00-22:00 ежедневно
+        </div>
+    </div>
+</header>
+
+<div class="main-content">
+    <section id="uslugi" class="uslugi">
+        <div class="container">
+            <h2>Наши услуги</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="c:\Users\НК\Downloads\i (15).webp" alt="Подарочная упаковка" style="width: 80px; height: 60px;">
+                    </div>
+                    <div class="service-name">Подарочная упаковка</div>
+                    <div class="service-desc">Красиво упакуем с лентой, бантом и открыткой.</div>
+                    <button class="service-btn" data-service="1">Подробнее</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="c:\Users\НК\Downloads\i (16).webp" alt="Собрать подарок самим" style="width: 100px; height: 60px;">
+                    </div>
+                    <div class="service-name">Собрать подарок самим</div>
+                    <div class="service-desc">Выберите игрушки — соберём в коробку со скидкой 10%.</div>
+                    <button class="service-btn" data-service="2">Подробнее</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="c:\Users\НК\Downloads\i (18).webp" alt="Поддержка 24/7" style="width: 100px; height: 60px;">
+                    </div>
+                    <div class="service-name">Поддержка 24/7</div>
+                    <div class="service-desc">Поможем выбрать игрушку, ответим на вопросы.</div>
+                    <button class="service-btn" data-service="3">Подробнее</button>
+                </div>
+
+            </div>
+            <div class="catalog-btn">
+                <a href="https://mirvol12345.tilda.ws/page107093326.html" class="btn">Перейти в каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="slider">
+        <div class="container">
+            <h2>Акции</h2>
+            <div class="slider-container">
+                <div class="slider-track" id="sliderTrack">
+                    <div class="slide">
+                        <img src="c:\Users\НК\Downloads\cwTQvKJSJgw (1).jpg" alt="Акция 1">
+                    </div>
+                    <div class="slide">
+                        <img src="c:\Users\НК\Downloads\i (4).jpg" alt="Акция 2">
+                    </div>
+                    <div class="slide">
+                        <img src="c:\Users\НК\Downloads\y02kdo6xaxrfejaj1crgzdntk7pksk3k.jpg" alt="Акция 3">
+                    </div>
+                    <div class="slide">
+                        <img src="c:\Users\НК\Downloads\06388271-3110-4c4b-aead-51d6fcdb9232.jpg" alt="Акция 4">
+                    </div>
+                </div>
+                <button class="slider-btn slider-prev" id="prevBtn">❮</button>
+                <button class="slider-btn slider-next" id="nextBtn">❯</button>
+            </div>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+    </section>
+</div>
+
+<footer id="footer" class="footer">
+    <div class="container">
+        <div class="footer-col">
+            <div class="footer-logo">
+                <img src="c:\Users\НК\Downloads\2026-05-30_14-35-42.png" alt="Логотип">
+                <span style="font-size: 20px; font-weight: bold;">МирВолшебства</span>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Навигация</h4>
+            <a href="#header">Главная</a>
+            <a href="#uslugi">Услуги</a>
+            <a href="#slider">Акции</a>
+            <a href="#footer">Контакты</a>
+        </div>
+        <div class="footer-col">
+            <h4>Контакты</h4>
+            <p>8-996-327-76-78</p>
+            <p>10:00-22:00 ежедневно</p>
+            <p>Ханты-Мансийский АО, г. Нижневартовск, ул. Мира, д.12, этаж 4</p>
+            <p>info_mirvolshebstva.ru</p>
+        </div>
+        <div class="footer-col">
+            <h4>Мы в соцсетях</h4>
+            <div class="social-links">
+                <a href="https://t.me/addelly01" target="_blank"><img src="c:\Users\НК\Downloads\telegram.png" alt="Telegram"></a>
+                <a href="https://vk.com/addeelly" target="_blank"><img src="c:\Users\НК\Downloads\vk.png" alt="VK"></a>
+                <a href="https://max.ru/u/f9LHodD0cOLtab7JMEe3PJ8WrajNZuKyZTfkemu1Yy6AV_W90nseEEVxbs8" target="_blank"><img src="c:\Users\НК\Downloads\MAX-32x32.png" alt="Max"></a>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        © МирВолшебства, 2026.
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn">↑</button>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div id="modalTitle" class="modal-title"></div>
+        <div id="modalText" class="modal-text"></div>
+        <button id="modalCloseBtn" class="modal-btn">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    const modalData = {
+        1: { title: "Подарочная упаковка", text: "Мы красиво упакуем любую игрушку в праздничную бумагу с атласной лентой и бантом. Вы можете добавить персональную открытку с пожеланием. Услуга стоит 150 рублей, при заказе от 1500 рублей — бесплатно!" },
+        2: { title: "Собрать подарок самим", text: "Выберите несколько игрушек из каталога, а мы соберём их в одну подарочную коробку. При сборке набора из 3 и более товаров — скидка 10%. Можно добавить сладости и маленький сюрприз!" },
+        3: { title: "Поддержка 24/7", text: "Наша служба поддержки работает 7 дней в неделю. Помогаем подобрать игрушку по возрасту, консультируем по наличию. Связаться можно через чат на сайте, по телефону или в мессенджерах. Среднее время ответа — не более 2 минут." }
+    };
+
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalCloseX = document.querySelector('.modal-close');
+
+    document.querySelectorAll('.service-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-service');
+            const data = modalData[id];
+            if (data) {
+                modalTitle.textContent = data.title;
+                modalText.textContent = data.text;
+                modal.classList.add('active');
+            }
+        });
+    });
+
+    function closeModal() { modal.classList.remove('active'); }
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalCloseX.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            scrollTopBtn.classList.add('show');
+        } else {
+            scrollTopBtn.classList.remove('show');
+        }
+    });
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const track = document.getElementById('sliderTrack');
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => { currentIndex = i; updateSlider(); });
+        dotsContainer.appendChild(dot);
+    }
+
+    function updateSlider() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        document.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+    }
+    nextBtn.addEventListener('click', () => { currentIndex = (currentIndex + 1) % totalSlides; updateSlider(); });
+    prevBtn.addEventListener('click', () => { currentIndex = (currentIndex - 1 + totalSlides) % totalSlides; updateSlider(); });
+</script>
+</body>
+</html>
